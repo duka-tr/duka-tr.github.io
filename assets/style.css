@@ -296,10 +296,9 @@ p { margin: 0 0 14px; }
 .unlock { margin: 0; max-width: 440px; width: 100%; justify-self: center; }
 .unlock img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
 
-/* App screenshot and trademark note on app pages */
+/* App screenshot on app pages */
 .shot { margin: 32px 0 0; }
 .shot img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
-.fineprint { color: var(--faint); font-size: .85rem; margin: 20px 0 0; }
 
 /* ---------- Prose (privacy policy) ---------- */
 
