@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-title-en="KeyWay Server — duka.tr" data-title-tr="KeyWay Sunucu — duka.tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>KeyWay Server / KeyWay Sunucu</title>
+  <meta name="description" content="KeyWay Server: end-to-end encrypted shared vaults for teams, on your own server. KeyWay Sunucu: ekipler için uçtan uca şifreli paylaşımlı kasalar, kendi sunucunuzda.">
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://duka.tr/keyway/server/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="duka.tr">
+  <meta property="og:title" content="KeyWay Server / KeyWay Sunucu">
+  <meta property="og:description" content="End-to-end encrypted shared vaults for teams, on your own server.">
+  <meta property="og:image" content="https://duka.tr/assets/keyway-icon-300.png">
+  <meta property="og:url" content="https://duka.tr/keyway/server/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/lang.js"></script>
+  <link rel="icon" href="/assets/keyway-logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/keyway-icon-300.png">
+</head>
+<body class="theme-keyway">
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="tr">İçeriğe geç</span></a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="duka.tr home" data-aria-en="duka.tr home" data-aria-tr="duka.tr ana sayfa"><img src="/assets/duka-logo.svg" alt="" width="30" height="30"><span>duka<span class="tld">.tr</span></span></a>
+      <nav class="site-nav" aria-label="Main menu" data-aria-en="Main menu" data-aria-tr="Ana menü">
+        <a class="nav-optional" href="/keyway/">KeyWay</a>
+        <a class="nav-optional" href="/keyway/server/" aria-current="page"><span data-l="en">Server</span><span data-l="tr">Sunucu</span></a>
+        <a href="/keyway/privacy/"><span data-l="en">Privacy</span><span data-l="tr">Gizlilik</span></a>
+        <a href="/keyway/terms/"><span data-l="en">Terms</span><span data-l="tr">Koşullar</span></a>
+        <div class="lang-switch" role="group" aria-label="Language / Dil">
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+   <article class="doc">
+    <section id="turkce" lang="tr" data-doc-l="tr">
+    <p class="eyebrow">KeyWay</p>
+    <h1>KeyWay Sunucu</h1>
+    <div class="doc-meta">
+      <span>Ekipler için uçtan uca şifreli paylaşımlı kasalar, kendi sunucunuzda.</span>
+      <span class="lang-switch"><a href="#turkce" aria-current="true">Türkçe</a><a href="#english" data-set-lang="en">English</a></span>
+    </div>
+
+
+    <div class="callout">
+    <p><strong>Kısaca:</strong> KeyWay Sunucu, ekibinizin paylaşımlı kasalarını <strong>şifreli olarak</strong> taşır ve saklar. Şifreleme ve şifre çözme yalnızca ekip üyelerinin bilgisayarlarında yapılır; sunucu ve sunucuyu yöneten kişi kayıtları, adları ve parolaları <strong>okuyamaz</strong>. Sunucu sizin veya kurumunuzun altyapısında çalışır; duka.tr sunucunuza ve verilerinize erişmez.</p>
+    </div>
+
+    <h2>1. Ne işe yarar?</h2>
+    <p>KeyWay uygulaması tek başına kişisel bir kasadır. Ekiple çalışırken aynı sistemlerin giriş bilgilerini paylaşmanız gerekir: KeyWay Sunucu bu paylaşımı sağlar. Bir yönetici paylaşımlı kasa oluşturur, ekip arkadaşlarını tek kullanımlık davet kodlarıyla ekler ve kimin hangi klasörleri görebileceğini belirler. Değişiklikler tüm üyelerin bilgisayarlarına kendiliğinden ulaşır.</p>
+    <ul>
+      <li>Roller: görüntüleyici, düzenleyici, yapılandırıcı, yönetici</li>
+      <li>Klasör bazında yetki (ör. her müşterinin klasörünü yalnızca o projedeki kişiler görür)</li>
+      <li>Üye çıkarıldığında anahtarlar yenilenir; çıkarılan kişi yeni kayıtları okuyamaz</li>
+      <li>Yöneticiler için değişiklik raporu ve kasanın şifreli yedeği</li>
+    </ul>
+
+    <h2>2. Yapı</h2>
+    <pre class="diagram">
+ Ekip üyesinin bilgisayarı              Sizin sunucunuz
+ ┌───────────────────────────┐          ┌───────────────────────────────┐
+ │ KeyWay                    │  HTTPS   │ Ters proxy / tünel (TLS)      │
+ │  · şifreler / çözer       │ ───────► │   ▼                           │
+ │  · imzalar ve doğrular    │ ◄─────── │ KeyWay Sunucu (Docker)        │
+ │  · şifreli yerel kopya    │          │  · yalnızca şifreli veri      │
+ └───────────────────────────┘          │  · tek SQLite dosyası         │
+                                        └───────────────────────────────┘
+</pre>
+    <p>Uygulama sunucuya yalnızca HTTPS ile bağlanır. Sunucu, kurumunuzun ters proxy'si (nginx, IIS, yük dengeleyici vb.) veya bir tünel arkasında çalışır; kendisi dışarıya hiçbir bağlantı kurmaz.</p>
+
+    <h2>3. Veri saklama modeli</h2>
+    <p>Sunucu tüm veriyi kendi klasöründeki tek bir veritabanı dosyasında tutar. Saklananlar:</p>
+    <ul>
+      <li><strong>Şifreli kayıtlar:</strong> her kayıt (adı, alanları, parolası, notları) cihazda ayrı bir anahtarla şifrelenmiş olarak gelir; sunucu yalnızca şifreli halini saklar.</li>
+      <li><strong>İmzalı üyelik kaydı:</strong> kasaya kimin, hangi rolle ve hangi klasör yetkisiyle eklendiği ya da çıkarıldığı, yöneticilerin dijital imzasıyla tutulur. Üye ve kasa adları bu kayıtta şifrelidir.</li>
+      <li><strong>Şifreli anahtar teslimleri:</strong> klasör anahtarları yalnızca alıcının açabileceği şekilde şifrelenmiş olarak iletilir.</li>
+      <li><strong>Hizmet verileri:</strong> cihazların açık anahtarları, oturumlar ve sınırlı süreli değişiklik geçmişi.</li>
+    </ul>
+
+    <h2>4. Sunucu neyi görür, neyi göremez?</h2>
+    <table>
+      <tr><th>Göremez (şifreli)</th><th>Görebilir (işleyiş için gerekli)</th></tr>
+      <tr>
+        <td>Kayıt ve klasör adları, kullanıcı adları, parolalar, notlar, alanlar<br>Üye ve kasa adları<br>Klasör anahtarları</td>
+        <td>Kasa, üye ve klasör kimlikleri (rastgele sayılar)<br>Üyelerin açık anahtarları, rolleri ve klasör yetkileri<br>Kayıtların sayısı, boyutu ve değişiklik zamanları<br>Bağlanan IP adresleri (sunucu önündeki proxy'de)</td>
+      </tr>
+    </table>
+    <p>Sunucuyu yöneten kişi veritabanı dosyasının tamamına sahip olsa bile içerikleri açamaz: anahtarlar sunucuya hiç gelmez.</p>
+
+    <h2>5. Sunucu ele geçirilse bile</h2>
+    <p>KeyWay, sunucunun kötü niyetli olabileceği varsayımıyla tasarlandı. Üyelik değişiklikleri yöneticilerin imzasıyla yapılır ve her cihaz bunları kendisi doğrular; bu yüzden ele geçirilmiş bir sunucu bile kasaya gizlice üye ekleyemez, kayıtları fark edilmeden değiştiremez, sahte bir kasa sunamaz. Yapabileceği en kötü şey hizmeti durdurmaktır; o durumda da her üyenin bilgisayarında kasanın şifreli bir kopyası kalır.</p>
+
+    <h2>6. İşletim ve güvenlik</h2>
+    <ul>
+      <li>Rust ile yazılmış küçük bir HTTP servisi; salt okunur, yetkisiz bir Docker konteynerinde, ayrıcalıksız bir kullanıcıyla çalışır.</li>
+      <li>Varsayılan olarak yalnızca sunucunun kendisinden (127.0.0.1) erişilebilir; dışarıya TLS sağlayan proxy veya tünel üzerinden açılır.</li>
+      <li>Kötüye kullanıma karşı sınırlar: kayıt ve oturum sınırları, kasa başına kotalar, zaman aşımları.</li>
+      <li>Tek komutla tutarlı yedek; kullanılmayan kasaların belirlenen süre sonra temizlenmesi.</li>
+      <li>Kaynak kod içermeyen, test edilmiş sürüm paketleri; internete erişimi olmayan sunuculara da kurulabilir.</li>
+      <li>Yayından önce ayrıntılı bir güvenlik denetiminden geçirildi.</li>
+    </ul>
+
+    <h2>7. Gereksinimler</h2>
+    <ul>
+      <li>Linux (x86-64) sunucu, Docker ve Docker Compose</li>
+      <li>HTTPS: kurumun ters proxy'si ve sertifikası (iç sertifika otoritesi de olur) veya bir tünel</li>
+      <li>Çok az kaynak: yaklaşık 150 MB disk, 20–30 MB bellek</li>
+    </ul>
+
+    <h2>8. Erişim</h2>
+    <p>KeyWay Sunucu paketi şu an <strong>talep üzerine</strong> sağlanmaktadır. Kurulum paketini, kurulum rehberini ve kullanım koşullarını almak için kurumunuzun adı, yaklaşık kullanıcı sayısı ve kısa bir açıklamayla <a href="mailto:support@duka.tr?subject=KeyWay%20Sunucu">support@duka.tr</a> adresine yazın.</p>
+    </section>
+
+    <hr class="doc-divider">
+
+    <section id="english" lang="en" data-doc-l="en">
+    <p class="eyebrow">KeyWay</p>
+    <h1>KeyWay Server</h1>
+    <div class="doc-meta">
+      <span>End-to-end encrypted shared vaults for teams, on your own server.</span>
+      <span class="lang-switch"><a href="#turkce" data-set-lang="tr">Türkçe</a><a href="#english" aria-current="true">English</a></span>
+    </div>
+
+
+    <div class="callout">
+    <p><strong>In short:</strong> KeyWay Server carries and stores your team's shared vaults <strong>encrypted</strong>. Encryption and decryption happen only on team members' computers; the server and whoever runs it <strong>cannot read</strong> entries, names or passwords. The server runs on your or your organisation's infrastructure; duka.tr has no access to your server or your data.</p>
+    </div>
+
+    <h2>1. What it does</h2>
+    <p>On its own, the KeyWay app is a personal vault. Teams need to share the sign-in details of the same systems: KeyWay Server makes that possible. An admin creates a shared vault, adds colleagues with one-time invite codes and decides who sees which folders. Changes reach every member's computer automatically.</p>
+    <ul>
+      <li>Roles: viewer, editor, organiser, admin</li>
+      <li>Folder-level access (e.g. each customer's folder only for the people on that project)</li>
+      <li>Keys are renewed when a member is removed; the removed person cannot read new entries</li>
+      <li>A change report and an encrypted backup of the vault for admins</li>
+    </ul>
+
+    <h2>2. Architecture</h2>
+    <pre class="diagram">
+ Team member's computer                 Your server
+ ┌───────────────────────────┐          ┌───────────────────────────────┐
+ │ KeyWay                    │  HTTPS   │ Reverse proxy / tunnel (TLS)  │
+ │  · encrypts / decrypts    │ ───────► │   ▼                           │
+ │  · signs and verifies     │ ◄─────── │ KeyWay Server (Docker)        │
+ │  · encrypted local copy   │          │  · encrypted data only        │
+ └───────────────────────────┘          │  · a single SQLite file       │
+                                        └───────────────────────────────┘
+</pre>
+    <p>The app connects to the server over HTTPS only. The server runs behind your organisation's reverse proxy (nginx, IIS, a load balancer…) or a tunnel; it makes no outbound connections itself.</p>
+
+    <h2>3. Data storage model</h2>
+    <p>The server keeps everything in one database file in its own folder. It stores:</p>
+    <ul>
+      <li><strong>Encrypted records:</strong> each entry (its name, fields, password, notes) arrives encrypted on the device with its own key; the server only stores the ciphertext.</li>
+      <li><strong>A signed membership log:</strong> who was added or removed, with which role and folder access, signed by the admins. Member and vault names in it are encrypted.</li>
+      <li><strong>Encrypted key grants:</strong> folder keys are delivered encrypted so that only their recipient can open them.</li>
+      <li><strong>Service data:</strong> devices' public keys, sessions and a time-limited change history.</li>
+    </ul>
+
+    <h2>4. What the server can and cannot see</h2>
+    <table>
+      <tr><th>Cannot see (encrypted)</th><th>Can see (needed to operate)</th></tr>
+      <tr>
+        <td>Entry and folder names, user names, passwords, notes, fields<br>Member and vault names<br>Folder keys</td>
+        <td>Vault, member and folder identifiers (random numbers)<br>Members' public keys, roles and folder access<br>Number, size and change times of records<br>Connecting IP addresses (at the proxy in front of it)</td>
+      </tr>
+    </table>
+    <p>Even with the whole database file, whoever runs the server cannot open the contents: the keys never reach the server.</p>
+
+    <h2>5. Even if the server is compromised</h2>
+    <p>KeyWay is designed on the assumption that the server may be malicious. Membership changes are signed by admins and every device verifies them itself, so even a compromised server cannot secretly add a member, alter entries unnoticed or present a fake vault. The worst it can do is stop the service; then every member still has an encrypted copy of the vault on their computer.</p>
+
+    <h2>6. Operations and security</h2>
+    <ul>
+      <li>A small HTTP service written in Rust, running in a read-only Docker container without capabilities, as an unprivileged user.</li>
+      <li>By default reachable only from the server itself (127.0.0.1); published through a TLS proxy or tunnel.</li>
+      <li>Abuse limits: registration and session limits, per-vault quotas, timeouts.</li>
+      <li>A consistent backup with one command; unused vaults are cleaned up after a set period.</li>
+      <li>Tested release kits without source code; installable on servers without internet access.</li>
+      <li>Went through a detailed security review before release.</li>
+    </ul>
+
+    <h2>7. Requirements</h2>
+    <ul>
+      <li>A Linux (x86-64) server with Docker and Docker Compose</li>
+      <li>HTTPS: your organisation's reverse proxy and certificate (an internal CA works too) or a tunnel</li>
+      <li>Very few resources: about 150 MB of disk, 20–30 MB of memory</li>
+    </ul>
+
+    <h2>8. Access</h2>
+    <p>The KeyWay Server kit is currently available <strong>on request</strong>. To receive the installation kit, the setup guide and the terms of use, write to <a href="mailto:support@duka.tr?subject=KeyWay%20Server">support@duka.tr</a> with your organisation's name, the approximate number of users and a short description.</p>
+    </section>
+   </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/duka-logo.svg" alt="" width="24" height="24"><span>duka<span class="tld">.tr</span></span></a>
+      <nav class="footer-links" aria-label="Footer" data-aria-en="Footer" data-aria-tr="Alt menü">
+        <a href="/keyway/">KeyWay</a>
+        <a href="/keyway/privacy/"><span data-l="en">Privacy policy</span><span data-l="tr">Gizlilik politikası</span></a>
+        <a href="/keyway/terms/"><span data-l="en">Terms of use</span><span data-l="tr">Kullanım koşulları</span></a>
+        <a href="mailto:support@duka.tr">support@duka.tr</a>
+        <span>© 2026 duka.tr</span>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
