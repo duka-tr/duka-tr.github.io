@@ -24,6 +24,7 @@ step, no framework, no external fonts, no cookies, no analytics and no trackers.
 | [`/keyway/`](https://duka.tr/keyway/) | KeyWay, password vault for Windows (Microsoft Store, closed source) |
 | [`/keyway/privacy/`](https://duka.tr/keyway/privacy/) | KeyWay privacy policy (Partner Center privacy policy URL) |
 | [`/keyway/terms/`](https://duka.tr/keyway/terms/) | KeyWay terms of use |
+| [`/keyway/server/`](https://duka.tr/keyway/server/) | KeyWay Server, self-hosted shared vaults (kit on request) |
 | [`/diff/`](https://duka.tr/diff/) | [Diff](https://github.com/duka-tr/diff), served from its own repository |
 | `404.html` | "Page not found" page for the whole domain |
 
@@ -112,7 +113,8 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 ├── keyway/
 │   ├── index.html            KeyWay page
 │   ├── privacy/index.html    KeyWay privacy policy
-│   └── terms/index.html      KeyWay terms of use
+│   ├── terms/index.html      KeyWay terms of use
+│   └── server/index.html     KeyWay Server page
 ├── assets/
 │   ├── style.css             Shared styles, light and dark themes, per-app accent colors
 │   ├── lang.js               English / Turkish language selection

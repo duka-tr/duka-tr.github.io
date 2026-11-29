@@ -324,6 +324,16 @@ html:not([data-js]) .lang-switch:has(button) { display: none; }
 }
 .callout h2 { margin-top: 0 !important; font-size: 1rem; }
 .callout p { margin: 0; color: var(--text); }
+.doc table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: .95rem; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.doc th { color: var(--muted); font-weight: 650; font-size: .88rem; }
+.doc td { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
+/* Text diagram: keeps its own line breaks and scrolls sideways on narrow screens */
+.doc pre.diagram {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 16px 18px; margin: 12px 0 16px; overflow-x: auto;
+  font: .82rem/1.5 ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+}
 .doc-divider { border: 0; border-top: 1px solid var(--border); margin: 64px 0 48px; }
 .doc section { scroll-margin-top: 88px; }
 /* With JavaScript only the chosen language of the policy is shown; without it, both. */
