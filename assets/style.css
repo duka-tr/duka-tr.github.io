@@ -292,6 +292,10 @@ p { margin: 0 0 14px; }
 .band p { margin: 0; color: var(--muted); }
 .band .actions { margin: 0; }
 
+/* App window shown beside the hero text (KeyWay unlock screen) */
+.unlock { margin: 0; max-width: 440px; width: 100%; justify-self: center; }
+.unlock img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
 /* App screenshot and trademark note on app pages */
 .shot { margin: 32px 0 0; }
 .shot img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
