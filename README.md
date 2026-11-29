@@ -6,7 +6,7 @@
 
 **Source of the [duka.tr](https://duka.tr) website: the home page, app pages and privacy policies.**
 
-duka.tr builds open-source, ad-free apps and web tools that keep your data on your device. This repository is the
+duka.tr builds ad-free apps and web tools that keep your data on your device; some are open source, some are not. This repository is the
 site that presents them. It is plain HTML and CSS with one small script, served by GitHub Pages. There is no build
 step, no framework, no external fonts, no cookies, no analytics and no trackers.
 
@@ -21,6 +21,9 @@ step, no framework, no external fonts, no cookies, no analytics and no trackers.
 | [`/`](https://duka.tr/) | Home page: principles and products, grouped by platform |
 | [`/scanread/`](https://duka.tr/scanread/) | [ScanRead](https://github.com/duka-tr/scan-read), on-device screen translation for Android |
 | [`/scanread/privacy/`](https://duka.tr/scanread/privacy/) | ScanRead privacy policy (linked from the app and the store listing) |
+| [`/keyway/`](https://duka.tr/keyway/) | KeyWay, password vault for Windows (Microsoft Store, closed source) |
+| [`/keyway/privacy/`](https://duka.tr/keyway/privacy/) | KeyWay privacy policy (Partner Center privacy policy URL) |
+| [`/keyway/terms/`](https://duka.tr/keyway/terms/) | KeyWay terms of use |
 | [`/diff/`](https://duka.tr/diff/) | [Diff](https://github.com/duka-tr/diff), served from its own repository |
 | `404.html` | "Page not found" page for the whole domain |
 
@@ -89,10 +92,11 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 1. Create `<app>/index.html`, starting from `scanread/index.html`: shared header, language buttons and footer.
 2. Add the app's icon to `assets/` as SVG, plus a 512 px PNG for `apple-touch-icon` and `og:image`.
 3. Give the page its own accent color with a body class, like `theme-scanread` in `assets/style.css`.
-4. Add a product card to the home page (`#apps`) under its platform, such as "Mobile apps" or "Web tools"; for a
+4. Add a product card to the home page (`#apps`) under its platform, such as "Mobile apps", "Desktop apps" or "Web tools"; for a
    new platform, copy a whole `.category` block. Add the page to `sitemap.xml`. The site-wide footer and `404.html`
    do not list apps, so they stay the same.
-5. If the app has a privacy policy, put it at `<app>/privacy/` so store listings can link to a stable address.
+5. If the app has a privacy policy, put it at `<app>/privacy/` (and terms of use at `<app>/terms/`) so store listings
+   can link to a stable address. A closed-source product gets no GitHub button; its card links to the privacy policy.
 6. Add the product to the organization profile, [`duka-tr/.github` → `profile/README.md`](https://github.com/duka-tr/.github/blob/main/profile/README.md),
    under the same platform heading.
 
@@ -105,6 +109,10 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 ├── scanread/
 │   ├── index.html            ScanRead page
 │   └── privacy/index.html    ScanRead privacy policy
+├── keyway/
+│   ├── index.html            KeyWay page
+│   ├── privacy/index.html    KeyWay privacy policy
+│   └── terms/index.html      KeyWay terms of use
 ├── assets/
 │   ├── style.css             Shared styles, light and dark themes, per-app accent colors
 │   ├── lang.js               English / Turkish language selection
