@@ -51,6 +51,20 @@
   }
 }
 
+.theme-keyway {
+  --accent: #2f5bea;
+  --accent-strong: #2448c4;
+  --accent-soft: #e6ecfd;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-keyway {
+    --accent: #8ea8ff;
+    --accent-strong: #b0c2ff;
+    --accent-soft: #19203a;
+    --on-accent: #0f1530;
+  }
+}
+
 * { box-sizing: border-box; }
 
 /* ---------- Language ----------
@@ -277,6 +291,11 @@ p { margin: 0 0 14px; }
 .band h2 { font-size: 1.3rem; margin-bottom: 4px; }
 .band p { margin: 0; color: var(--muted); }
 .band .actions { margin: 0; }
+
+/* App screenshot and trademark note on app pages */
+.shot { margin: 32px 0 0; }
+.shot img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.fineprint { color: var(--faint); font-size: .85rem; margin: 20px 0 0; }
 
 /* ---------- Prose (privacy policy) ---------- */
 
