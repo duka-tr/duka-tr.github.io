@@ -125,6 +125,7 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 │   └── img/                  One folder per product: duka/, scanread/, keyway/, diff/, games/
 │                             (logo.svg for the header and favicon, icon PNG for sharing previews)
 ├── .well-known/security.txt  Contact for security reports
+├── favicon.ico               duka.tr logo for pages that name no icon of their own
 ├── robots.txt, sitemap.xml   Search engine hints
 ├── CNAME                     Custom domain for GitHub Pages
 └── LICENSE, NOTICE
