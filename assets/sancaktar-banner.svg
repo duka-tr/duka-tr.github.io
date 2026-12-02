@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Sancaktar">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33251b"/>
+      <stop offset="1" stop-color="#160f0b"/>
+    </linearGradient>
+    <radialGradient id="parch" cx=".5" cy=".5" r=".62">
+      <stop offset="0" stop-color="#efe3c8"/>
+      <stop offset=".75" stop-color="#e2d1ab"/>
+      <stop offset="1" stop-color="#b99d6c"/>
+    </radialGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a1a14"/>
+      <stop offset=".35" stop-color="#c8372b"/>
+      <stop offset=".6" stop-color="#a82a20"/>
+      <stop offset="1" stop-color="#c8372b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d58a"/>
+      <stop offset="1" stop-color="#b8822e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".22" cy=".38" r=".5">
+      <stop offset="0" stop-color="#e0ad4a" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#e0ad4a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
+    <clipPath id="map">
+      <path d="M612 52 L700 44 L812 56 L930 42 L1060 50 L1150 46 L1160 140 L1152 250 L1162 360 L1150 458 L1040 452 L920 462 L800 450 L690 460 L604 452 L612 350 L600 240 L610 140 Z"/>
+    </clipPath>
+    <g id="keep">
+      <path d="M-14 10 V-8 H-10 V-13 H-5 V-8 H-2 V-13 H2 V-8 H5 V-13 H10 V-8 H14 V10 Z" fill="#2b1d14"/>
+      <path d="M-4 10 V2 A4 4 0 0 1 4 2 V10 Z" fill="#e9dcc0" opacity=".85"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#wood)"/>
+  <g stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none">
+    <path d="M0 70 C300 60 700 86 1200 64"/>
+    <path d="M0 160 C380 150 760 176 1200 150"/>
+    <path d="M0 290 C320 300 820 272 1200 296"/>
+    <path d="M0 410 C420 400 780 428 1200 404"/>
+  </g>
+  <rect width="1200" height="500" fill="url(#glow)"/>
+
+  <!-- War-table map -->
+  <g transform="rotate(-2 880 250)">
+    <path d="M612 52 L700 44 L812 56 L930 42 L1060 50 L1150 46 L1160 140 L1152 250 L1162 360 L1150 458 L1040 452 L920 462 L800 450 L690 460 L604 452 L612 350 L600 240 L610 140 Z" fill="#000" opacity=".45" transform="translate(10 14)"/>
+    <g clip-path="url(#map)">
+      <rect x="590" y="30" width="590" height="450" fill="url(#parch)"/>
+      <g stroke="#4a3524" stroke-width="2.5" stroke-linejoin="round" fill-opacity=".5">
+        <path d="M590 30 H790 L770 150 L700 205 L590 190 Z" fill="#2f5b8a"/>
+        <path d="M790 30 H990 L960 140 L860 175 L770 150 Z" fill="#c99a3a"/>
+        <path d="M990 30 H1180 V200 L1060 215 L960 140 Z" fill="#6b4a8a"/>
+        <path d="M590 190 L700 205 L740 320 L680 400 L590 390 Z" fill="#4f7a3a"/>
+        <path d="M700 205 L770 150 L860 175 L900 280 L840 340 L740 320 Z" fill="#b3261e" fill-opacity=".62"/>
+        <path d="M860 175 L960 140 L1060 215 L1050 320 L900 280 Z" fill="#8a5a2a"/>
+        <path d="M1060 215 L1180 200 V480 H1020 L1050 320 Z" fill="#3c6f6a"/>
+        <path d="M590 390 L680 400 L740 320 L840 340 L800 480 H590 Z" fill="#c99a3a" fill-opacity=".35"/>
+        <path d="M840 340 L900 280 L1050 320 L1020 480 H800 Z" fill="#b3261e" fill-opacity=".38"/>
+      </g>
+      <!-- River -->
+      <path d="M590 300 C650 290 690 330 760 360 C830 390 880 360 940 380 C1010 404 1060 440 1180 430" fill="none" stroke="#5f86a6" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+      <!-- Hills -->
+      <g fill="none" stroke="#4a3524" stroke-width="2" stroke-linecap="round" opacity=".7">
+        <path d="M1000 90 l14 -16 l14 16 M1024 98 l12 -14 l12 14 M1080 120 l14 -16 l14 16"/>
+        <path d="M640 250 l12 -14 l12 14 M662 262 l12 -14 l12 14"/>
+        <path d="M940 210 l12 -14 l12 14"/>
+      </g>
+      <!-- Keeps -->
+      <use href="#keep" x="690" y="110"/>
+      <use href="#keep" x="880" y="95"/>
+      <use href="#keep" x="1080" y="160"/>
+      <use href="#keep" x="650" y="320"/>
+      <use href="#keep" x="800" y="262" transform="translate(800 262) scale(1.35) translate(-800 -262)"/>
+      <use href="#keep" x="975" y="245"/>
+      <use href="#keep" x="1110" y="360"/>
+      <use href="#keep" x="930" y="410"/>
+      <!-- Target ring and march route -->
+      <circle cx="975" cy="245" r="30" fill="none" stroke="#c8372b" stroke-width="4" stroke-dasharray="9 7"/>
+      <circle cx="880" cy="95" r="26" fill="none" stroke="#c8372b" stroke-width="3.5" stroke-dasharray="8 7" opacity=".85"/>
+      <path d="M826 256 C870 230 905 220 938 236" fill="none" stroke="#2b1d14" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+      <path d="M934 224 L948 240 L928 246 Z" fill="#2b1d14"/>
+      <!-- Compass -->
+      <g transform="translate(1100 410)" opacity=".75">
+        <circle r="26" fill="none" stroke="#4a3524" stroke-width="2"/>
+        <path d="M0 -34 L6 0 L0 34 L-6 0 Z" fill="#4a3524"/>
+        <path d="M-34 0 L0 5 L34 0 L0 -5 Z" fill="#4a3524" opacity=".6"/>
+      </g>
+      <rect x="590" y="30" width="590" height="450" fill="url(#vignette)" opacity=".5"/>
+    </g>
+    <path d="M612 52 L700 44 L812 56 L930 42 L1060 50 L1150 46 L1160 140 L1152 250 L1162 360 L1150 458 L1040 452 L920 462 L800 450 L690 460 L604 452 L612 350 L600 240 L610 140 Z" fill="none" stroke="#8a6a45" stroke-width="2"/>
+  </g>
+
+  <!-- Standard on its pole -->
+  <g>
+    <rect x="113" y="56" width="10" height="296" rx="3" fill="#5a3d24"/>
+    <rect x="110" y="340" width="16" height="12" rx="2" fill="url(#gold)"/>
+    <rect x="113" y="56" width="4" height="296" rx="2" fill="#7d5935"/>
+    <path d="M118 22 L130 52 L118 62 L106 52 Z" fill="url(#gold)"/>
+    <circle cx="118" cy="58" r="7" fill="url(#gold)"/>
+    <path d="M123 78 C200 58 268 104 352 84 C390 76 420 70 452 80 L398 158 L452 236 C410 226 380 232 352 240 C268 262 200 214 123 236 Z" fill="url(#flag)"/>
+    <path d="M123 78 C200 58 268 104 352 84 C390 76 420 70 452 80" fill="none" stroke="#e0ad4a" stroke-width="3"/>
+    <path d="M123 236 C200 214 268 262 352 240 C380 232 410 226 452 236" fill="none" stroke="#e0ad4a" stroke-width="3"/>
+    <path d="M140 92 C210 76 270 118 340 100 L340 112 C270 130 210 90 140 104 Z" fill="#fff" opacity=".1"/>
+    <!-- Emblem: crossed swords -->
+    <g transform="translate(268 160)" fill="url(#gold)">
+      <g transform="rotate(40)">
+        <path d="M-4 -58 L0 -66 L4 -58 L4 26 L-4 26 Z"/>
+        <rect x="-16" y="24" width="32" height="6" rx="3"/>
+        <rect x="-3" y="30" width="6" height="16" rx="2"/>
+        <circle cy="50" r="5"/>
+      </g>
+      <g transform="rotate(-40)">
+        <path d="M-4 -58 L0 -66 L4 -58 L4 26 L-4 26 Z"/>
+        <rect x="-16" y="24" width="32" height="6" rx="3"/>
+        <rect x="-3" y="30" width="6" height="16" rx="2"/>
+        <circle cy="50" r="5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Title -->
+  <text x="64" y="432" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="700" font-size="64" letter-spacing="5" fill="url(#gold)" stroke="#2b1d14" stroke-width="1.5" paint-order="stroke">SANCAKTAR</text>
+  <path d="M66 456 H520" stroke="#e0ad4a" stroke-width="2" opacity=".6"/>
+  <path d="M66 462 H400" stroke="#e0ad4a" stroke-width="1" opacity=".35"/>
+
+  <rect width="1200" height="500" fill="url(#vignette)"/>
+</svg>
