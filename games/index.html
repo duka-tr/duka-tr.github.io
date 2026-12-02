@@ -14,20 +14,24 @@
   <meta property="og:title" content="duka.tr — Games">
   <meta property="og:description" content="Browser games by duka.tr. No install, no ads.">
   <meta property="og:url" content="https://duka.tr/games/">
-  <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/lang.js"></script>
-  <script src="/games/games.js" defer></script>
-  <link rel="icon" href="/assets/duka-logo.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/duka-icon-512.png">
+  <meta property="og:image" content="https://duka.tr/assets/img/games/sancaktar-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/lang.js"></script>
+  <script src="/assets/js/games.js" defer></script>
+  <link rel="icon" href="/assets/img/duka/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/duka/icon-512.png">
 </head>
 <body>
   <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="tr">İçeriğe geç</span></a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="duka.tr home" data-aria-en="duka.tr home" data-aria-tr="duka.tr ana sayfa"><img src="/assets/duka-logo.svg" alt="" width="30" height="30"><span>duka<span class="tld">.tr</span></span></a>
+      <a class="brand" href="/" aria-label="duka.tr home" data-aria-en="duka.tr home" data-aria-tr="duka.tr ana sayfa"><img src="/assets/img/duka/logo.svg" alt="" width="30" height="30"><span>duka<span class="tld">.tr</span></span></a>
       <nav class="site-nav" aria-label="Main menu" data-aria-en="Main menu" data-aria-tr="Ana menü">
-        <a href="/"><span data-l="en">Home</span><span data-l="tr">Ana sayfa</span></a>
+        <a href="/#apps"><span data-l="en">Products</span><span data-l="tr">Ürünler</span></a>
+        <a href="/games/" aria-current="page"><span data-l="en">Games</span><span data-l="tr">Oyunlar</span></a>
         <div class="lang-switch" role="group" aria-label="Language / Dil">
           <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
           <button type="button" data-set-lang="tr" lang="tr" aria-pressed="false">TR</button>
@@ -47,7 +51,7 @@
         <!-- One <article> per game. -->
         <article class="card game">
           <a class="game-banner" href="/games/sancaktar/" data-play="/games/sancaktar/" data-play-title="Sancaktar">
-            <img src="/assets/sancaktar-banner.svg" width="1200" height="500" alt="Sancaktar">
+            <img src="/assets/img/games/sancaktar-banner.svg" width="1200" height="500" alt="Sancaktar">
             <span class="game-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
           </a>
           <div class="game-body">
@@ -58,7 +62,7 @@
               <p data-l="tr">Ortaçağda geçen bir fetih oyunu. Haritadan bir toprak seç, ordunun başında savaşa kendin gir ve altı beyin topraklarını ele geçir. İlerlemen tarayıcına kaydedilir.</p>
             </div>
             <div class="actions">
-              <a class="button" href="/games/sancaktar/" data-play="/games/sancaktar/" data-play-title="Sancaktar"><span data-l="en">Play full screen</span><span data-l="tr">Tam ekran oyna</span></a>
+              <a class="button" href="/games/sancaktar/" data-play="/games/sancaktar/" data-play-title="Sancaktar"><span data-l="en">Play</span><span data-l="tr">Oyna</span></a>
               <a class="button ghost" href="/games/sancaktar/" target="_blank" rel="noopener"><span data-l="en">Open in a new tab</span><span data-l="tr">Yeni sekmede aç</span></a>
             </div>
           </div>
@@ -69,14 +73,13 @@
 
   <div class="game-overlay" id="game-overlay" hidden>
     <div class="game-overlay-bar">
-      <button type="button" class="game-overlay-btn" data-game-fullscreen><span data-l="en">Full screen</span><span data-l="tr">Tam ekran</span></button>
-      <button type="button" class="game-overlay-btn" data-game-close><span data-l="en">Close</span><span data-l="tr">Kapat</span></button>
+      <button type="button" class="game-overlay-btn" data-game-close><span data-l="en">Close game</span><span data-l="tr">Oyunu kapat</span></button>
     </div>
   </div>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/assets/duka-logo.svg" alt="" width="24" height="24"><span>duka<span class="tld">.tr</span></span></a>
+      <a class="brand" href="/"><img src="/assets/img/duka/logo.svg" alt="" width="24" height="24"><span>duka<span class="tld">.tr</span></span></a>
       <nav class="footer-links" aria-label="Footer" data-aria-en="Footer" data-aria-tr="Alt menü">
         <a href="https://github.com/duka-tr">GitHub</a>
         <a href="mailto:support@duka.tr">support@duka.tr</a>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/duka-logo.svg" alt="duka.tr logo" width="96" height="96">
+  <img src="assets/img/duka/logo.svg" alt="duka.tr logo" width="96" height="96">
 </p>
 
 <h1 align="center">duka.tr</h1>
@@ -42,7 +42,7 @@ The site follows the same rules as the apps:
 
 ## Languages
 
-Every page is in English and Turkish. Both languages are in the same HTML file, and `assets/lang.js` picks one
+Every page is in English and Turkish. Both languages are in the same HTML file, and `assets/js/lang.js` picks one
 before the page is drawn:
 
 1. `#english` or `#turkce` in the URL (the privacy policy uses these anchors),
@@ -68,7 +68,7 @@ Marking text in HTML:
 
 ## Running locally
 
-The pages use root-relative paths (`/assets/style.css`), so serve the repository root over HTTP instead of opening
+The pages use root-relative paths (`/assets/css/style.css`), so serve the repository root over HTTP instead of opening
 the files directly:
 
 ```sh
@@ -91,8 +91,8 @@ already says it): ScanRead → `scan-read`, Diff → `diff`. For a web tool publ
 repository name is also its address, `duka.tr/<name>/`, so choose a short name that will not need to change.
 
 1. Create `<app>/index.html`, starting from `scanread/index.html`: shared header, language buttons and footer.
-2. Add the app's icon to `assets/` as SVG, plus a 512 px PNG for `apple-touch-icon` and `og:image`.
-3. Give the page its own accent color with a body class, like `theme-scanread` in `assets/style.css`.
+2. Add the app's icon to `assets/img/<app>/logo.svg`, plus a 512 px PNG for `apple-touch-icon` and `og:image`.
+3. Give the page its own accent color with a body class, like `theme-scanread` in `assets/css/style.css`.
 4. Add a product card to the home page (`#apps`) under its platform, such as "Mobile apps", "Desktop apps" or "Web tools"; for a
    new platform, copy a whole `.category` block. Add the page to `sitemap.xml`. The site-wide footer and `404.html`
    do not list apps, so they stay the same.
@@ -115,12 +115,15 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 │   ├── privacy/index.html    KeyWay privacy policy
 │   ├── terms/index.html      KeyWay terms of use
 │   └── server/index.html     KeyWay Server page
+├── games/
+│   ├── index.html            Games page
+│   └── sancaktar/            Sancaktar, a browser game
 ├── assets/
-│   ├── style.css             Shared styles, light and dark themes, per-app accent colors
-│   ├── lang.js               English / Turkish language selection
-│   ├── duka-logo.svg         duka.tr logo (header, favicon); duka-icon-512.png for sharing previews
-│   ├── scanread-logo.svg     ScanRead icon; scanread-icon-512.png for sharing previews
-│   └── diff-logo.svg         Diff icon (home page card)
+│   ├── css/style.css         Shared styles, light and dark themes, per-app accent colors
+│   ├── js/lang.js            English / Turkish language selection
+│   ├── js/games.js           Opens a game over the games page
+│   └── img/                  One folder per product: duka/, scanread/, keyway/, diff/, games/
+│                             (logo.svg for the header and favicon, icon PNG for sharing previews)
 ├── .well-known/security.txt  Contact for security reports
 ├── robots.txt, sitemap.xml   Search engine hints
 ├── CNAME                     Custom domain for GitHub Pages
