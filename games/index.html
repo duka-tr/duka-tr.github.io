@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-title-en="Games — duka.tr" data-title-tr="Oyunlar — duka.tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Games — duka.tr</title>
+  <meta name="description" content="Browser games by duka.tr. No install, no ads. duka.tr tarayıcı oyunları: kurulum yok, reklam yok.">
+  <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://duka.tr/games/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="duka.tr">
+  <meta property="og:title" content="duka.tr — Games">
+  <meta property="og:description" content="Browser games by duka.tr. No install, no ads.">
+  <meta property="og:url" content="https://duka.tr/games/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/lang.js"></script>
+  <script src="/games/games.js" defer></script>
+  <link rel="icon" href="/assets/duka-logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/duka-icon-512.png">
+</head>
+<body>
+  <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="tr">İçeriğe geç</span></a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="duka.tr home" data-aria-en="duka.tr home" data-aria-tr="duka.tr ana sayfa"><img src="/assets/duka-logo.svg" alt="" width="30" height="30"><span>duka<span class="tld">.tr</span></span></a>
+      <nav class="site-nav" aria-label="Main menu" data-aria-en="Main menu" data-aria-tr="Ana menü">
+        <a href="/"><span data-l="en">Home</span><span data-l="tr">Ana sayfa</span></a>
+        <div class="lang-switch" role="group" aria-label="Language / Dil">
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="tr" lang="tr" aria-pressed="false">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h1 class="games-title"><span data-l="en">Games</span><span data-l="tr">Oyunlar</span></h1>
+          <p><span data-l="en">Play in your browser. No install, no account, no ads.</span><span data-l="tr">Tarayıcıda oynayın. Kurulum, hesap ve reklam yok.</span></p>
+        </div>
+
+        <!-- One <article> per game. -->
+        <article class="card game">
+          <a class="game-banner" href="/games/sancaktar/" data-play="/games/sancaktar/" data-play-title="Sancaktar">
+            <img src="/assets/sancaktar-banner.svg" width="1200" height="500" alt="Sancaktar">
+            <span class="game-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          </a>
+          <div class="game-body">
+            <div>
+              <h2>Sancaktar</h2>
+              <p class="product-platform"><span data-l="en">Browser · Keyboard and mouse · In Turkish</span><span data-l="tr">Tarayıcı · Klavye ve fare</span></p>
+              <p data-l="en">A medieval conquest game. Pick a territory on the map, lead your army into battle yourself and take the land from six lords. Your progress is saved in your browser.</p>
+              <p data-l="tr">Ortaçağda geçen bir fetih oyunu. Haritadan bir toprak seç, ordunun başında savaşa kendin gir ve altı beyin topraklarını ele geçir. İlerlemen tarayıcına kaydedilir.</p>
+            </div>
+            <div class="actions">
+              <a class="button" href="/games/sancaktar/" data-play="/games/sancaktar/" data-play-title="Sancaktar"><span data-l="en">Play full screen</span><span data-l="tr">Tam ekran oyna</span></a>
+              <a class="button ghost" href="/games/sancaktar/" target="_blank" rel="noopener"><span data-l="en">Open in a new tab</span><span data-l="tr">Yeni sekmede aç</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="game-overlay" id="game-overlay" hidden>
+    <div class="game-overlay-bar">
+      <button type="button" class="game-overlay-btn" data-game-fullscreen><span data-l="en">Full screen</span><span data-l="tr">Tam ekran</span></button>
+      <button type="button" class="game-overlay-btn" data-game-close><span data-l="en">Close</span><span data-l="tr">Kapat</span></button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/duka-logo.svg" alt="" width="24" height="24"><span>duka<span class="tld">.tr</span></span></a>
+      <nav class="footer-links" aria-label="Footer" data-aria-en="Footer" data-aria-tr="Alt menü">
+        <a href="https://github.com/duka-tr">GitHub</a>
+        <a href="mailto:support@duka.tr">support@duka.tr</a>
+        <span>© 2026 duka.tr</span>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

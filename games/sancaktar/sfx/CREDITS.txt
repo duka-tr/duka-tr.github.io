@@ -1,0 +1,19 @@
+Sancaktar - ses efektleri kaynakları (hepsi CC0 / kamu malı, atıf zorunlu değil)
+
+- 20 Sword Sound Effects (StarNinjas) - https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes  -> clash*, slash*
+- Swishes Sound Pack (artisticdude) - https://opengameart.org/content/swishes-sound-pack  -> swing*
+- RPG Sound Pack (artisticdude) - https://opengameart.org/content/rpg-sound-pack  -> coin*, potion*, equip*, unsheathe, ring
+- Battle Sound Effects (artisticdude, CC0 seçeneği) - https://opengameart.org/content/battle-sound-effects  -> bow
+- Thwack Sounds - https://opengameart.org/content/thwack-sounds  -> thud*, arrowhit*
+- Male grunt/yelling sounds (HaelDB, CC0 seçeneği) - https://opengameart.org/content/male-gruntyelling-sounds  -> die1-5, yell*
+- Grunts of male death and pain - https://opengameart.org/content/grunts-male-death-and-pain  -> pain*
+- Their Coming (generic horn sound, StumpyStrust) - https://opengameart.org/content/their-coming-generic-horn-sound  -> horn
+
+WAV dosyaları mono 22.05 kHz'e dönüştürüldü, kırpıldı ve ses seviyeleri eşitlendi.
+
+Müzik (CC0, RandomMind - OpenGameArt; 80 kbps MP3'e yeniden sıkıştırıldı):
+- Medieval: The Bard's Tale - https://opengameart.org/content/medieval-the-bards-tale  -> music/bards_tale.mp3 (harita)
+- Medieval: Battle - https://opengameart.org/content/medieval-battle  -> music/battle.mp3 (savaş)
+
+- Medieval: Victory Theme - https://opengameart.org/content/medieval-victory-theme  -> music/victory.mp3 (zafer)
+- Medieval: Defeat Theme - https://opengameart.org/content/medieval-defeat-theme  -> music/defeat.mp3 (yenilgi)
