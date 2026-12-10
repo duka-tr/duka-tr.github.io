@@ -1,5 +1,7 @@
 /* duka.tr — shared styles. Plain CSS, no external requests. */
 
+/* Dark colours apply when the system is dark, unless the visitor picked light,
+   or when they picked dark (assets/js/theme.js sets <html data-theme>). */
 :root {
   --bg: #fafaf7;
   --bg-tint: #f1f1ec;
@@ -18,9 +20,11 @@
   --prose: 700px;
   color-scheme: light dark;
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0e1015;
     --bg-tint: #14171e;
     --surface: #171a22;
@@ -35,6 +39,20 @@
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
   }
 }
+:root[data-theme="dark"] {
+  --bg: #0e1015;
+  --bg-tint: #14171e;
+  --surface: #171a22;
+  --text: #ececf2;
+  --muted: #a5a8b6;
+  --faint: #8b8fa0;
+  --border: #262a35;
+  --accent: #ff8a63;
+  --accent-strong: #ffa585;
+  --accent-soft: #2b1c17;
+  --on-accent: #1a0d08;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+}
 
 /* App pages swap the accent to the app's own color. */
 .theme-scanread {
@@ -43,12 +61,18 @@
   --accent-soft: #e8eaf8;
 }
 @media (prefers-color-scheme: dark) {
-  .theme-scanread {
+  :root:not([data-theme="light"]) .theme-scanread {
     --accent: #aab6ff;
     --accent-strong: #c6ceff;
     --accent-soft: #1b1f36;
     --on-accent: #10142e;
   }
+}
+:root[data-theme="dark"] .theme-scanread {
+  --accent: #aab6ff;
+  --accent-strong: #c6ceff;
+  --accent-soft: #1b1f36;
+  --on-accent: #10142e;
 }
 
 .theme-keyway {
@@ -57,12 +81,18 @@
   --accent-soft: #e6ecfd;
 }
 @media (prefers-color-scheme: dark) {
-  .theme-keyway {
+  :root:not([data-theme="light"]) .theme-keyway {
     --accent: #8ea8ff;
     --accent-strong: #b0c2ff;
     --accent-soft: #19203a;
     --on-accent: #0f1530;
   }
+}
+:root[data-theme="dark"] .theme-keyway {
+  --accent: #8ea8ff;
+  --accent-strong: #b0c2ff;
+  --accent-soft: #19203a;
+  --on-accent: #0f1530;
 }
 
 * { box-sizing: border-box; }
@@ -179,6 +209,14 @@ p { margin: 0 0 14px; }
 .store-badge:hover { filter: brightness(1.08); }
 .store-badge:active { transform: translateY(1px); }
 .store-badge img { display: block; height: 52px; width: auto; }
+/* Dark badge on the light page, light badge on the dark page. */
+.store-badge .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .store-badge .on-light { display: none; }
+  :root:not([data-theme="light"]) .store-badge .on-dark { display: block; }
+}
+:root[data-theme="dark"] .store-badge .on-light { display: none; }
+:root[data-theme="dark"] .store-badge .on-dark { display: block; }
 
 /* ---------- Sections ---------- */
 
@@ -322,6 +360,28 @@ html:not([data-js]) .lang-switch:has(button) { display: none; }
 .lang-switch a, .lang-switch button { text-decoration: none; color: var(--muted); font-size: .82rem; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
 .lang-switch a:hover, .lang-switch button:hover { color: var(--text); }
 .lang-switch a[aria-current="true"], .lang-switch button[aria-pressed="true"] { background: var(--bg-tint); color: var(--text); }
+.theme-switch {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 4px;
+  font: inherit; color: var(--muted); background: none; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 999px;
+}
+.theme-switch:hover { color: var(--text); background: var(--bg-tint); }
+.theme-switch svg { width: 17px; height: 17px; display: none; }
+/* The icon shows the current choice; the button only works with JavaScript. */
+html:not([data-js]) .theme-switch { display: none; }
+html:not([data-theme]) .theme-switch .i-auto,
+html[data-theme="light"] .theme-switch .i-light,
+html[data-theme="dark"] .theme-switch .i-dark { display: block; }
+@media (max-width: 420px) {
+  .site-nav .lang-switch button { padding: 3px 8px; }
+  .theme-switch { width: 28px; height: 28px; margin-left: 2px; }
+  .theme-switch svg { width: 15px; height: 15px; }
+}
+@media (max-width: 360px) {
+  .site-nav { gap: 0; }
+  .site-nav a { padding: 6px 6px; }
+  .site-nav .lang-switch button { padding: 3px 6px; }
+}
 .callout {
   background: var(--accent-soft); border-radius: 16px; padding: 18px 20px; margin: 8px 0 8px;
 }
