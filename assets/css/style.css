@@ -175,6 +175,10 @@ p { margin: 0 0 14px; }
   background: transparent; color: var(--text); border-color: var(--border);
 }
 .button.ghost:hover { background: var(--bg-tint); border-color: var(--faint); color: var(--text); }
+.store-badge { display: inline-flex; border-radius: 6px; transition: transform .15s ease, filter .15s ease; }
+.store-badge:hover { filter: brightness(1.08); }
+.store-badge:active { transform: translateY(1px); }
+.store-badge img { display: block; height: 52px; width: auto; }
 
 /* ---------- Sections ---------- */
 
