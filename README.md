@@ -37,8 +37,17 @@ The site follows the same rules as the apps:
 - No cookies, analytics, tracking pixels, external fonts or third-party scripts.
 - Every page has a Content Security Policy that allows only files from duka.tr itself, so nothing can be loaded
   from another server by accident.
-- The only thing stored in the browser is the language you pick with the **EN / TR** buttons (`duka.lang` in
-  `localStorage`). Nothing is stored if you never press them.
+- The only things stored in the browser are the language you pick with the **EN / TR** buttons (`duka.lang`) and
+  a light or dark theme you pick with the theme button (`duka.theme`), both in `localStorage`. Nothing is stored if
+  you never press them, and going back to the automatic theme removes `duka.theme`.
+
+## Theme
+
+Pages follow the system's light or dark setting. The round button after **EN / TR** cycles automatic → light →
+dark; `assets/js/theme.js` sets the choice as `<html data-theme>` before the page is drawn, and `style.css` puts it
+above the system setting. When you add dark colours, write them twice, as the existing blocks do: once inside
+`@media (prefers-color-scheme: dark)` under `:root:not([data-theme="light"])`, and once under
+`:root[data-theme="dark"]`. Without JavaScript the button is hidden and pages follow the system.
 
 ## Languages
 
@@ -90,7 +99,7 @@ Repository names follow the product name in lowercase with hyphens, without a `d
 already says it): ScanRead → `scan-read`, Diff → `diff`. For a web tool published with GitHub Pages the
 repository name is also its address, `duka.tr/<name>/`, so choose a short name that will not need to change.
 
-1. Create `<app>/index.html`, starting from `scanread/index.html`: shared header, language buttons and footer.
+1. Create `<app>/index.html`, starting from `scanread/index.html`: shared header, language and theme buttons and footer.
 2. Add the app's icon to `assets/img/<app>/logo.svg`, plus a 512 px PNG for `apple-touch-icon` and `og:image`.
 3. Give the page its own accent color with a body class, like `theme-scanread` in `assets/css/style.css`.
 4. Add a product card to the home page (`#apps`) under its platform, such as "Mobile apps", "Desktop apps" or "Web tools"; for a
@@ -121,6 +130,7 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 ├── assets/
 │   ├── css/style.css         Shared styles, light and dark themes, per-app accent colors
 │   ├── js/lang.js            English / Turkish language selection
+│   ├── js/theme.js           Automatic / light / dark theme selection
 │   ├── js/games.js           Opens a game over the games page
 │   └── img/                  One folder per product: duka/, scanread/, keyway/, diff/, games/
 │                             (logo.svg for the header and favicon, icon PNG for sharing previews)
