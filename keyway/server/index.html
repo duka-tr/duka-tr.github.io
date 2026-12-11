@@ -56,7 +56,7 @@
 
 
     <div class="callout">
-    <p><strong>Kısaca:</strong> KeyWay Sunucu, ekibinizin paylaşımlı kasalarını <strong>şifreli olarak</strong> taşır ve saklar. Şifreleme ve şifre çözme yalnızca ekip üyelerinin bilgisayarlarında yapılır; sunucu ve sunucuyu yöneten kişi kayıtları, adları ve parolaları <strong>okuyamaz</strong>. Sunucu sizin veya kurumunuzun altyapısında çalışır; duka.tr sunucunuza ve verilerinize erişmez.</p>
+    <p><strong>Kısaca:</strong> KeyWay Sunucu, ekibinizin paylaşımlı kasalarını <strong>şifreli olarak</strong> taşır ve saklar. Şifreleme ve şifre çözme yalnızca ekip üyelerinin bilgisayarlarında yapılır; sunucu ve sunucuyu yöneten kişi kayıtları, adları ve parolaları <strong>okuyamaz</strong>. Sunucu kurumunuzun kendi altyapısında çalışabilir; o durumda duka.tr'nin sunucunuza hiçbir erişimi olmaz. İsterseniz duka.tr'nin işlettiği sunucuyu da kullanabilirsiniz.</p>
     </div>
 
     <h2>1. Ne işe yarar?</h2>
@@ -79,7 +79,7 @@
  └───────────────────────────┘          │  · tek SQLite dosyası         │
                                         └───────────────────────────────┘
 </pre>
-    <p>Uygulama sunucuya yalnızca HTTPS ile bağlanır. Sunucu, kurumunuzun ters proxy'si (nginx, IIS, yük dengeleyici vb.) veya bir tünel arkasında çalışır; kendisi dışarıya hiçbir bağlantı kurmaz.</p>
+    <p>Uygulama sunucuya yalnızca HTTPS ile bağlanır. Sunucu, kurumunuzun ters proxy'si (nginx, IIS, yük dengeleyici vb.) veya bir tünel arkasında çalışır; kendisi dışarıya bağlantı kurmaz (isteğe bağlı e-posta bildirimleri dışında).</p>
 
     <h2>3. Veri saklama modeli</h2>
     <p>Sunucu tüm veriyi kendi klasöründeki tek bir veritabanı dosyasında tutar. Saklananlar:</p>
@@ -88,6 +88,7 @@
       <li><strong>İmzalı üyelik kaydı:</strong> kasaya kimin, hangi rolle ve hangi klasör yetkisiyle eklendiği ya da çıkarıldığı, yöneticilerin dijital imzasıyla tutulur. Üye ve kasa adları bu kayıtta şifrelidir.</li>
       <li><strong>Şifreli anahtar teslimleri:</strong> klasör anahtarları yalnızca alıcının açabileceği şekilde şifrelenmiş olarak iletilir.</li>
       <li><strong>Hizmet verileri:</strong> cihazların açık anahtarları, oturumlar ve sınırlı süreli değişiklik geçmişi.</li>
+      <li><strong>Kuruluş bilgileri:</strong> sunucuyu işleten kişinin kendi girdiği kuruluş adı, iletişim bilgisi, abonelik tarihi ve sınırlar. Bunlar şifreli değildir.</li>
     </ul>
 
     <h2>4. Sunucu neyi görür, neyi göremez?</h2>
@@ -108,12 +109,13 @@
       <li>Rust ile yazılmış küçük bir HTTP servisi; salt okunur, yetkisiz bir Docker konteynerinde, ayrıcalıksız bir kullanıcıyla çalışır.</li>
       <li>Varsayılan olarak yalnızca sunucunun kendisinden (127.0.0.1) erişilebilir; dışarıya TLS sağlayan proxy veya tünel üzerinden açılır.</li>
       <li>Kötüye kullanıma karşı sınırlar: kayıt ve oturum sınırları, kasa başına kotalar, zaman aşımları.</li>
-      <li>Tek komutla tutarlı yedek; kullanılmayan kasaların belirlenen süre sonra temizlenmesi.</li>
+      <li>Yönetim paneli: kuruluşlar, abonelik süreleri, üye ve cihaz sınırları, tek kullanımlık etkinleştirme kodları. Panel ayrı bir adreste çalışır ve kasa içeriklerini gösteremez.</li>
+      <li>Her gün denetlenen otomatik yedek; isteğe bağlı şifreleme, başka bir diske veya buluta kopyalama ve aksadığında e-postayla uyarı.</li>
       <li>Kaynak kod içermeyen, test edilmiş sürüm paketleri; internete erişimi olmayan sunuculara da kurulabilir.</li>
       <li>Yayından önce ayrıntılı bir güvenlik denetiminden geçirildi.</li>
     </ul>
 
-    <h2>7. Gereksinimler</h2>
+    <h2>7. Kendi sunucunuz için gereksinimler</h2>
     <ul>
       <li>Linux (x86-64) sunucu, Docker ve Docker Compose</li>
       <li>HTTPS: kurumun ters proxy'si ve sertifikası (iç sertifika otoritesi de olur) veya bir tünel</li>
@@ -121,7 +123,7 @@
     </ul>
 
     <h2>8. Erişim</h2>
-    <p>KeyWay Sunucu paketi şu an <strong>talep üzerine</strong> sağlanmaktadır. Kurulum paketini, kurulum rehberini ve kullanım koşullarını almak için kurumunuzun adı, yaklaşık kullanıcı sayısı ve kısa bir açıklamayla <a href="mailto:support@duka.tr?subject=KeyWay%20Sunucu">support@duka.tr</a> adresine yazın.</p>
+    <p>KeyWay Sunucu şu an <strong>talep üzerine</strong> sağlanmaktadır: kendi sunucunuza kurulum paketi olarak ya da duka.tr'nin işlettiği sunucuda abonelikle. Bilgi almak için kurumunuzun adı, yaklaşık kullanıcı sayısı ve kısa bir açıklamayla <a href="mailto:support@duka.tr?subject=KeyWay%20Sunucu">support@duka.tr</a> adresine yazın.</p>
     </section>
 
     <hr class="doc-divider">
@@ -136,7 +138,7 @@
 
 
     <div class="callout">
-    <p><strong>In short:</strong> KeyWay Server carries and stores your team's shared vaults <strong>encrypted</strong>. Encryption and decryption happen only on team members' computers; the server and whoever runs it <strong>cannot read</strong> entries, names or passwords. The server runs on your or your organisation's infrastructure; duka.tr has no access to your server or your data.</p>
+    <p><strong>In short:</strong> KeyWay Server carries and stores your team's shared vaults <strong>encrypted</strong>. Encryption and decryption happen only on team members' computers; the server and whoever runs it <strong>cannot read</strong> entries, names or passwords. The server can run on your organisation's own infrastructure; duka.tr then has no access to it at all. You can also use the server run by duka.tr.</p>
     </div>
 
     <h2>1. What it does</h2>
@@ -159,7 +161,7 @@
  └───────────────────────────┘          │  · a single SQLite file       │
                                         └───────────────────────────────┘
 </pre>
-    <p>The app connects to the server over HTTPS only. The server runs behind your organisation's reverse proxy (nginx, IIS, a load balancer…) or a tunnel; it makes no outbound connections itself.</p>
+    <p>The app connects to the server over HTTPS only. The server runs behind your organisation's reverse proxy (nginx, IIS, a load balancer…) or a tunnel; it makes no outbound connections itself, except for optional e-mail notifications.</p>
 
     <h2>3. Data storage model</h2>
     <p>The server keeps everything in one database file in its own folder. It stores:</p>
@@ -168,6 +170,7 @@
       <li><strong>A signed membership log:</strong> who was added or removed, with which role and folder access, signed by the admins. Member and vault names in it are encrypted.</li>
       <li><strong>Encrypted key grants:</strong> folder keys are delivered encrypted so that only their recipient can open them.</li>
       <li><strong>Service data:</strong> devices' public keys, sessions and a time-limited change history.</li>
+      <li><strong>Organisation details:</strong> the organisation's name, contact details, subscription dates and limits, entered by whoever runs the server. These are not encrypted.</li>
     </ul>
 
     <h2>4. What the server can and cannot see</h2>
@@ -188,12 +191,13 @@
       <li>A small HTTP service written in Rust, running in a read-only Docker container without capabilities, as an unprivileged user.</li>
       <li>By default reachable only from the server itself (127.0.0.1); published through a TLS proxy or tunnel.</li>
       <li>Abuse limits: registration and session limits, per-vault quotas, timeouts.</li>
-      <li>A consistent backup with one command; unused vaults are cleaned up after a set period.</li>
+      <li>A management panel: organisations, subscription periods, member and device limits, single-use activation codes. It runs on an address of its own and cannot show vault contents.</li>
+      <li>A checked automatic backup every day, with optional encryption, copies to another disk or a cloud, and a warning by e-mail when something stops.</li>
       <li>Tested release kits without source code; installable on servers without internet access.</li>
       <li>Went through a detailed security review before release.</li>
     </ul>
 
-    <h2>7. Requirements</h2>
+    <h2>7. Requirements for your own server</h2>
     <ul>
       <li>A Linux (x86-64) server with Docker and Docker Compose</li>
       <li>HTTPS: your organisation's reverse proxy and certificate (an internal CA works too) or a tunnel</li>
@@ -201,7 +205,7 @@
     </ul>
 
     <h2>8. Access</h2>
-    <p>The KeyWay Server kit is currently available <strong>on request</strong>. To receive the installation kit, the setup guide and the terms of use, write to <a href="mailto:support@duka.tr?subject=KeyWay%20Server">support@duka.tr</a> with your organisation's name, the approximate number of users and a short description.</p>
+    <p>KeyWay Server is currently available <strong>on request</strong>: as an installation kit for your own server, or by subscription on the server run by duka.tr. For details, write to <a href="mailto:support@duka.tr?subject=KeyWay%20Server">support@duka.tr</a> with your organisation's name, the approximate number of users and a short description.</p>
     </section>
    </article>
   </main>
