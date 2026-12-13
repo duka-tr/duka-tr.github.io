@@ -1,3 +1,5 @@
+**English** · [Türkçe](README.tr.md)
+
 <p align="center">
   <img src="assets/img/duka/logo.svg" alt="duka.tr logo" width="96" height="96">
 </p>
@@ -6,8 +8,9 @@
 
 **Source of the [duka.tr](https://duka.tr) website: the home page, app pages and privacy policies.**
 
-duka.tr builds ad-free apps and web tools that keep your data on your device; some are open source, some are not. This repository is the
-site that presents them. It is plain HTML and CSS with one small script, served by GitHub Pages. There is no build
+duka.tr builds simple apps and web tools that keep your data on your own devices; many are open source. This
+repository is the site that presents them. What goes on the site, and how it is written, follows the
+[duka.tr guidelines](https://github.com/duka-tr/.github/blob/main/GUIDELINES.md). It is plain HTML and CSS with one small script, served by GitHub Pages. There is no build
 step, no framework, no external fonts, no cookies, no analytics and no trackers.
 
 **Live:** [duka.tr](https://duka.tr)
@@ -18,14 +21,18 @@ step, no framework, no external fonts, no cookies, no analytics and no trackers.
 
 | Path | Page |
 | --- | --- |
-| [`/`](https://duka.tr/) | Home page: principles and products, grouped by platform |
+| [`/`](https://duka.tr/) | Home page: principles and products, newest first |
+| [`/duo/`](https://duka.tr/duo/) | [Duo](https://github.com/duka-tr/duo), file and message sharing between your devices, Windows and Android |
+| [`/duo/privacy/`](https://duka.tr/duo/privacy/) | Duo privacy policy (linked from the app) |
 | [`/scan-read/`](https://duka.tr/scan-read/) | [ScanRead](https://github.com/duka-tr/scan-read), on-device screen translation for Android |
-| [`/scan-read/privacy/`](https://duka.tr/scan-read/privacy/) | ScanRead privacy policy (linked from the app and the store listing) |
+| [`/scan-read/privacy/`](https://duka.tr/scan-read/privacy/) | ScanRead privacy policy (linked from the app) |
+| `/scanread/`, `/scanread/privacy/` | Old ScanRead addresses; they redirect to the new ones because released apps link to them |
 | [`/keyway/`](https://duka.tr/keyway/) | KeyWay, password vault for Windows (Microsoft Store, closed source) |
 | [`/keyway/privacy/`](https://duka.tr/keyway/privacy/) | KeyWay privacy policy (Partner Center privacy policy URL) |
 | [`/keyway/terms/`](https://duka.tr/keyway/terms/) | KeyWay terms of use |
 | [`/keyway/server/`](https://duka.tr/keyway/server/) | KeyWay Server, self-hosted shared vaults (kit on request) |
 | [`/diff/`](https://duka.tr/diff/) | [Diff](https://github.com/duka-tr/diff), served from its own repository |
+| [`/games/`](https://duka.tr/games/) | Browser games (Sancaktar). Not linked from the other pages for now |
 | `404.html` | "Page not found" page for the whole domain |
 
 `/diff/` is not in this repository. GitHub Pages serves the `duka-tr/diff` project site under this domain.
@@ -45,7 +52,7 @@ The site follows the same rules as the apps:
 
 Pages follow the system's light or dark setting. The round button after **EN / TR** cycles automatic → light →
 dark; `assets/js/theme.js` sets the choice as `<html data-theme>` before the page is drawn, and `style.css` puts it
-above the system setting. When you add dark colours, write them twice, as the existing blocks do: once inside
+above the system setting. When you add dark colors, write them twice, as the existing blocks do: once inside
 `@media (prefers-color-scheme: dark)` under `:root:not([data-theme="light"])`, and once under
 `:root[data-theme="dark"]`. Without JavaScript the button is hidden and pages follow the system.
 
@@ -95,20 +102,20 @@ that every file, including `.well-known/`, is served unchanged. A push to `main`
 
 ## Adding an app page
 
-Repository names follow the product name in lowercase with hyphens, without a `duka` prefix (the organization
-already says it): ScanRead → `scan-read`, Diff → `diff`. For a web tool published with GitHub Pages the
-repository name is also its address, `duka.tr/<name>/`, so choose a short name that will not need to change.
+Names, page sections and texts follow the [guidelines](https://github.com/duka-tr/.github/blob/main/GUIDELINES.md)
+(sections 3 and 9). The address is the repository name: `duka.tr/<repo>/`.
 
-1. Create `<app>/index.html`, starting from `scanread/index.html`: shared header, language and theme buttons and footer.
-2. Add the app's icon to `assets/img/<app>/logo.svg`, plus a 512 px PNG for `apple-touch-icon` and `og:image`.
-3. Give the page its own accent color with a body class, like `theme-scan-read` in `assets/css/style.css`.
-4. Add a product card to the home page (`#apps`) under its platform, such as "Mobile apps", "Desktop apps" or "Web tools"; for a
-   new platform, copy a whole `.category` block. Add the page to `sitemap.xml`. The site-wide footer and `404.html`
-   do not list apps, so they stay the same.
-5. If the app has a privacy policy, put it at `<app>/privacy/` (and terms of use at `<app>/terms/`) so store listings
-   can link to a stable address. A closed-source product gets no GitHub button; its card links to the privacy policy.
-6. Add the product to the organization profile, [`duka-tr/.github` → `profile/README.md`](https://github.com/duka-tr/.github/blob/main/profile/README.md),
-   under the same platform heading.
+1. Create `<repo>/index.html`, starting from `duo/index.html`: shared header, language and theme buttons and footer.
+2. Add the icon as `assets/img/<repo>/logo.svg`, plus `icon-512.png` for `apple-touch-icon` and `og:image`, and the
+   screenshots, one per language (`-en`, `-tr`).
+3. Give the page its own accent color with a body class, like `theme-duo` in `assets/css/style.css`.
+4. Put the privacy policy at `<repo>/privacy/` (and terms of use at `<repo>/terms/`), starting from
+   `duo/privacy/index.html`.
+5. Add a product card at the top of the list on the home page (`#apps`), and the pages to `sitemap.xml`. The footer
+   and `404.html` do not list products, so they stay the same. A product that is not open source gets no GitHub
+   button; its second button links to where it can be downloaded.
+6. Add the product's name to `NOTICE`, and a line to the organization profile,
+   [`duka-tr/.github` → `profile/README.md`](https://github.com/duka-tr/.github/blob/main/profile/README.md).
 
 ## Project structure
 
@@ -116,23 +123,28 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 .
 ├── index.html                Home page
 ├── 404.html                  Not-found page for the whole domain
-├── scanread/
+├── duo/
+│   ├── index.html            Duo page
+│   └── privacy/index.html    Duo privacy policy
+├── scan-read/
 │   ├── index.html            ScanRead page
 │   └── privacy/index.html    ScanRead privacy policy
+├── scanread/                 Old ScanRead addresses, redirecting to scan-read/
 ├── keyway/
 │   ├── index.html            KeyWay page
 │   ├── privacy/index.html    KeyWay privacy policy
 │   ├── terms/index.html      KeyWay terms of use
 │   └── server/index.html     KeyWay Server page
 ├── games/
-│   ├── index.html            Games page
+│   ├── index.html            Games page (not linked for now)
 │   └── sancaktar/            Sancaktar, a browser game
 ├── assets/
 │   ├── css/style.css         Shared styles, light and dark themes, per-app accent colors
 │   ├── js/lang.js            English / Turkish language selection
 │   ├── js/theme.js           Automatic / light / dark theme selection
 │   ├── js/games.js           Opens a game over the games page
-│   └── img/                  One folder per product: duka/, scanread/, keyway/, diff/, games/
+│   ├── js/redirect.js        Sends an old address to the new one, keeping the #fragment
+│   └── img/                  One folder per product: duka/, duo/, scan-read/, keyway/, diff/, games/
 │                             (logo.svg for the header and favicon, icon PNG for sharing previews)
 ├── .well-known/security.txt  Contact for security reports
 ├── favicon.ico               duka.tr logo for pages that name no icon of their own
@@ -155,7 +167,6 @@ rules, and report security issues privately as described in the [security policy
 
 ## License
 
-Copyright 2026 duka.tr. The code is licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 duka.tr. The code is licensed under the [Apache License 2.0](LICENSE).
 
-The duka.tr, ScanRead and Diff names and logos identify duka.tr and its apps. The license does not allow using
-them as the branding of another site or product (see [NOTICE](NOTICE)).
+The product names, logos and screenshots are not covered by the license; see [NOTICE](NOTICE).
