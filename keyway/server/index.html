@@ -138,13 +138,13 @@
 
 
     <div class="callout">
-    <p><strong>In short:</strong> KeyWay Server carries and stores your team's shared vaults <strong>encrypted</strong>. Encryption and decryption happen only on team members' computers; the server and whoever runs it <strong>cannot read</strong> entries, names or passwords. The server can run on your organisation's own infrastructure; duka.tr then has no access to it at all. You can also use the server run by duka.tr.</p>
+    <p><strong>In short:</strong> KeyWay Server carries and stores your team's shared vaults <strong>encrypted</strong>. Encryption and decryption happen only on team members' computers; the server and whoever runs it <strong>cannot read</strong> entries, names or passwords. The server can run on your organization's own infrastructure; duka.tr then has no access to it at all. You can also use the server run by duka.tr.</p>
     </div>
 
     <h2>1. What it does</h2>
     <p>On its own, the KeyWay app is a personal vault. Teams need to share the sign-in details of the same systems: KeyWay Server makes that possible. An admin creates a shared vault, adds colleagues with one-time invite codes and decides who sees which folders. Changes reach every member's computer automatically.</p>
     <ul>
-      <li>Roles: viewer, editor, organiser, admin</li>
+      <li>Roles: viewer, editor, organizer, admin</li>
       <li>Folder-level access (e.g. each customer's folder only for the people on that project)</li>
       <li>Keys are renewed when a member is removed; the removed person cannot read new entries</li>
       <li>A change report and an encrypted backup of the vault for admins</li>
@@ -161,7 +161,7 @@
  └───────────────────────────┘          │  · a single SQLite file       │
                                         └───────────────────────────────┘
 </pre>
-    <p>The app connects to the server over HTTPS only. The server runs behind your organisation's reverse proxy (nginx, IIS, a load balancer…) or a tunnel; it makes no outbound connections itself, except for optional e-mail notifications.</p>
+    <p>The app connects to the server over HTTPS only. The server runs behind your organization's reverse proxy (nginx, IIS, a load balancer…) or a tunnel; it makes no outbound connections itself, except for optional e-mail notifications.</p>
 
     <h2>3. Data storage model</h2>
     <p>The server keeps everything in one database file in its own folder. It stores:</p>
@@ -170,7 +170,7 @@
       <li><strong>A signed membership log:</strong> who was added or removed, with which role and folder access, signed by the admins. Member and vault names in it are encrypted.</li>
       <li><strong>Encrypted key grants:</strong> folder keys are delivered encrypted so that only their recipient can open them.</li>
       <li><strong>Service data:</strong> devices' public keys, sessions and a time-limited change history.</li>
-      <li><strong>Organisation details:</strong> the organisation's name, contact details, subscription dates and limits, entered by whoever runs the server. These are not encrypted.</li>
+      <li><strong>Organization details:</strong> the organization's name, contact details, subscription dates and limits, entered by whoever runs the server. These are not encrypted.</li>
     </ul>
 
     <h2>4. What the server can and cannot see</h2>
@@ -191,7 +191,7 @@
       <li>A small HTTP service written in Rust, running in a read-only Docker container without capabilities, as an unprivileged user.</li>
       <li>By default reachable only from the server itself (127.0.0.1); published through a TLS proxy or tunnel.</li>
       <li>Abuse limits: registration and session limits, per-vault quotas, timeouts.</li>
-      <li>A management panel: organisations, subscription periods, member and device limits, single-use activation codes. It runs on an address of its own and cannot show vault contents.</li>
+      <li>A management panel: organizations, subscription periods, member and device limits, single-use activation codes. It runs on an address of its own and cannot show vault contents.</li>
       <li>A checked automatic backup every day, with optional encryption, copies to another disk or a cloud, and a warning by e-mail when something stops.</li>
       <li>Tested release kits without source code; installable on servers without internet access.</li>
       <li>Went through a detailed security review before release.</li>
@@ -200,12 +200,12 @@
     <h2>7. Requirements for your own server</h2>
     <ul>
       <li>A Linux (x86-64) server with Docker and Docker Compose</li>
-      <li>HTTPS: your organisation's reverse proxy and certificate (an internal CA works too) or a tunnel</li>
+      <li>HTTPS: your organization's reverse proxy and certificate (an internal CA works too) or a tunnel</li>
       <li>Very few resources: about 150 MB of disk, 20–30 MB of memory</li>
     </ul>
 
     <h2>8. Access</h2>
-    <p>KeyWay Server is currently available <strong>on request</strong>: as an installation kit for your own server, or by subscription on the server run by duka.tr. For details, write to <a href="mailto:support@duka.tr?subject=KeyWay%20Server">support@duka.tr</a> with your organisation's name, the approximate number of users and a short description.</p>
+    <p>KeyWay Server is currently available <strong>on request</strong>: as an installation kit for your own server, or by subscription on the server run by duka.tr. For details, write to <a href="mailto:support@duka.tr?subject=KeyWay%20Server">support@duka.tr</a> with your organization's name, the approximate number of users and a short description.</p>
     </section>
    </article>
   </main>
