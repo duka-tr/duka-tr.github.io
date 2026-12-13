@@ -32,10 +32,12 @@ step, no framework, no external fonts, no cookies, no analytics and no trackers.
 | [`/keyway/terms/`](https://duka.tr/keyway/terms/) | KeyWay terms of use |
 | [`/keyway/server/`](https://duka.tr/keyway/server/) | KeyWay Server, self-hosted shared vaults (kit on request) |
 | [`/diff/`](https://duka.tr/diff/) | [Diff](https://github.com/duka-tr/diff), served from its own repository |
+| [`/diff/privacy/`](https://duka.tr/diff/privacy/) | Diff privacy policy, kept in the Diff repository (it uses this site's styles) |
 | [`/games/`](https://duka.tr/games/) | Browser games (Sancaktar). Not linked from the other pages for now |
 | `404.html` | "Page not found" page for the whole domain |
 
-`/diff/` is not in this repository. GitHub Pages serves the `duka-tr/diff` project site under this domain.
+`/diff/` is not in this repository. GitHub Pages serves the `duka-tr/diff` project site under this domain. Its
+privacy page loads `/assets/css/style.css`, `lang.js` and `theme.js` from here, so keep those paths stable.
 
 ## Privacy
 
