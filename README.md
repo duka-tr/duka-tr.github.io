@@ -19,8 +19,8 @@ step, no framework, no external fonts, no cookies, no analytics and no trackers.
 | Path | Page |
 | --- | --- |
 | [`/`](https://duka.tr/) | Home page: principles and products, grouped by platform |
-| [`/scanread/`](https://duka.tr/scanread/) | [ScanRead](https://github.com/duka-tr/scan-read), on-device screen translation for Android |
-| [`/scanread/privacy/`](https://duka.tr/scanread/privacy/) | ScanRead privacy policy (linked from the app and the store listing) |
+| [`/scan-read/`](https://duka.tr/scan-read/) | [ScanRead](https://github.com/duka-tr/scan-read), on-device screen translation for Android |
+| [`/scan-read/privacy/`](https://duka.tr/scan-read/privacy/) | ScanRead privacy policy (linked from the app and the store listing) |
 | [`/keyway/`](https://duka.tr/keyway/) | KeyWay, password vault for Windows (Microsoft Store, closed source) |
 | [`/keyway/privacy/`](https://duka.tr/keyway/privacy/) | KeyWay privacy policy (Partner Center privacy policy URL) |
 | [`/keyway/terms/`](https://duka.tr/keyway/terms/) | KeyWay terms of use |
@@ -101,7 +101,7 @@ repository name is also its address, `duka.tr/<name>/`, so choose a short name t
 
 1. Create `<app>/index.html`, starting from `scanread/index.html`: shared header, language and theme buttons and footer.
 2. Add the app's icon to `assets/img/<app>/logo.svg`, plus a 512 px PNG for `apple-touch-icon` and `og:image`.
-3. Give the page its own accent color with a body class, like `theme-scanread` in `assets/css/style.css`.
+3. Give the page its own accent color with a body class, like `theme-scan-read` in `assets/css/style.css`.
 4. Add a product card to the home page (`#apps`) under its platform, such as "Mobile apps", "Desktop apps" or "Web tools"; for a
    new platform, copy a whole `.category` block. Add the page to `sitemap.xml`. The site-wide footer and `404.html`
    do not list apps, so they stay the same.

@@ -55,20 +55,20 @@
 }
 
 /* App pages swap the accent to the app's own color. */
-.theme-scanread {
+.theme-scan-read {
   --accent: #3949ab;
   --accent-strong: #2a3593;
   --accent-soft: #e8eaf8;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-scanread {
+  :root:not([data-theme="light"]) .theme-scan-read {
     --accent: #aab6ff;
     --accent-strong: #c6ceff;
     --accent-soft: #1b1f36;
     --on-accent: #10142e;
   }
 }
-:root[data-theme="dark"] .theme-scanread {
+:root[data-theme="dark"] .theme-scan-read {
   --accent: #aab6ff;
   --accent-strong: #c6ceff;
   --accent-soft: #1b1f36;
