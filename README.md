@@ -148,6 +148,7 @@ Names, page sections and texts follow the [guidelines](https://github.com/duka-t
 │   ├── js/redirect.js        Sends an old address to the new one, keeping the #fragment
 │   └── img/                  One folder per product: duka/, duo/, scan-read/, keyway/, diff/, games/
 │                             (logo.svg for the header and favicon, icon PNG for sharing previews)
+├── docs/images/              Social preview image for GitHub
 ├── .well-known/security.txt  Contact for security reports
 ├── favicon.ico               duka.tr logo for pages that name no icon of their own
 ├── robots.txt, sitemap.xml   Search engine hints
