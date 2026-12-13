@@ -7,5 +7,5 @@
 (function () {
   'use strict';
   var link = document.querySelector('link[rel="canonical"]');
-  if (link) location.replace(link.href + location.hash);
+  if (link) location.replace(new URL(link.href).pathname + location.hash);
 })();
