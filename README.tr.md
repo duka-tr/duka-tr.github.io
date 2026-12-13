@@ -26,7 +26,7 @@ Site düz HTML ve CSS'ten oluşur, GitHub Pages ile yayımlanır. Derleme adım�
 | [`/`](https://duka.tr/) | Ana sayfa: ilkeler ve ürünler, en yenisi üstte |
 | [`/duo/`](https://duka.tr/duo/) | [Duo](https://github.com/duka-tr/duo): cihazlarınız arasında dosya ve mesaj paylaşımı, Windows ve Android |
 | [`/scan-read/`](https://duka.tr/scan-read/) | [ScanRead](https://github.com/duka-tr/scan-read): Android için cihazda ekran çevirisi |
-| [`/keyway/`](https://duka.tr/keyway/) | KeyWay: Windows parola kasası (Microsoft Store) |
+| [`/keyway/`](https://duka.tr/keyway/) | [KeyWay](https://github.com/duka-tr/keyway): Windows parola kasası (Microsoft Store) |
 | [`/diff/`](https://duka.tr/diff/) | [Diff](https://github.com/duka-tr/diff): kendi deposundan yayımlanır |
 
 Her ürünün gizlilik politikası `<ürün>/privacy/` adresindedir. Tam liste için [İngilizce README](README.md#pages).

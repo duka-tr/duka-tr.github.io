@@ -27,10 +27,10 @@ step, no framework, no external fonts, no cookies, no analytics and no trackers.
 | [`/scan-read/`](https://duka.tr/scan-read/) | [ScanRead](https://github.com/duka-tr/scan-read), on-device screen translation for Android |
 | [`/scan-read/privacy/`](https://duka.tr/scan-read/privacy/) | ScanRead privacy policy (linked from the app) |
 | `/scanread/`, `/scanread/privacy/` | Old ScanRead addresses; they redirect to the new ones because released apps link to them |
-| [`/keyway/`](https://duka.tr/keyway/) | KeyWay, password vault for Windows (Microsoft Store, closed source) |
+| [`/keyway/`](https://duka.tr/keyway/) | [KeyWay](https://github.com/duka-tr/keyway), password vault for Windows (Microsoft Store) |
 | [`/keyway/privacy/`](https://duka.tr/keyway/privacy/) | KeyWay privacy policy (Partner Center privacy policy URL) |
 | [`/keyway/terms/`](https://duka.tr/keyway/terms/) | KeyWay terms of use |
-| [`/keyway/server/`](https://duka.tr/keyway/server/) | KeyWay Server, self-hosted shared vaults (kit on request) |
+| [`/keyway/server/`](https://duka.tr/keyway/server/) | KeyWay Server, shared vaults for teams; a separate product, not open source |
 | [`/diff/`](https://duka.tr/diff/) | [Diff](https://github.com/duka-tr/diff), served from its own repository |
 | [`/diff/privacy/`](https://duka.tr/diff/privacy/) | Diff privacy policy, kept in the Diff repository (it uses this site's styles) |
 | [`/games/`](https://duka.tr/games/) | Browser games (Sancaktar). Not linked from the other pages for now |
