@@ -260,18 +260,13 @@ p { margin: 0 0 14px; }
 }
 .icon svg { width: 22px; height: 22px; }
 
-/* Products on the home page, grouped by platform */
-.category + .category { margin-top: 36px; }
-.category-title {
-  font-size: .8rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--faint); margin: 0 0 12px;
-}
+/* Products on the home page */
 .product {
   display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start;
   padding: 22px; box-shadow: var(--shadow);
 }
 .product-icon { width: 56px; height: 56px; border-radius: 14px; }
-.product h4 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -.01em; margin: 2px 0 4px; }
+.product h3 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -.01em; margin: 2px 0 4px; }
 .product p { color: var(--muted); font-size: .95rem; margin: 0; }
 .product .product-platform { color: var(--faint); font-size: .8rem; font-weight: 600; margin: 0 0 6px; }
 .product .actions { margin-top: 14px; gap: 8px; }
