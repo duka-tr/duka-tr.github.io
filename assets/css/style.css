@@ -95,6 +95,26 @@
   --on-accent: #0f1530;
 }
 
+.theme-duo {
+  --accent: #0f766e;
+  --accent-strong: #0b5c56;
+  --accent-soft: #ddf3f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-duo {
+    --accent: #5fd6c6;
+    --accent-strong: #8fe5da;
+    --accent-soft: #12302d;
+    --on-accent: #062421;
+  }
+}
+:root[data-theme="dark"] .theme-duo {
+  --accent: #5fd6c6;
+  --accent-strong: #8fe5da;
+  --accent-soft: #12302d;
+  --on-accent: #062421;
+}
+
 * { box-sizing: border-box; }
 
 /* ---------- Language ----------
@@ -210,13 +230,17 @@ p { margin: 0 0 14px; }
 .store-badge:active { transform: translateY(1px); }
 .store-badge img { display: block; height: 52px; width: auto; }
 /* Dark badge on the light page, light badge on the dark page. */
-.store-badge .on-dark { display: none; }
+.store-badge .on-dark, .shot .on-dark { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .store-badge .on-light { display: none; }
-  :root:not([data-theme="light"]) .store-badge .on-dark { display: block; }
+  :root:not([data-theme="light"]) .store-badge .on-light,
+  :root:not([data-theme="light"]) .shot .on-light { display: none; }
+  :root:not([data-theme="light"]) .store-badge .on-dark,
+  :root:not([data-theme="light"]) .shot .on-dark { display: block; }
 }
-:root[data-theme="dark"] .store-badge .on-light { display: none; }
-:root[data-theme="dark"] .store-badge .on-dark { display: block; }
+:root[data-theme="dark"] .store-badge .on-light,
+:root[data-theme="dark"] .shot .on-light { display: none; }
+:root[data-theme="dark"] .store-badge .on-dark,
+:root[data-theme="dark"] .shot .on-dark { display: block; }
 
 /* ---------- Sections ---------- */
 
@@ -336,6 +360,15 @@ p { margin: 0 0 14px; }
 /* App screenshot on app pages */
 .shot { margin: 32px 0 0; }
 .shot img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+/* Phone screenshot beside the hero text (Duo) */
+.phone { margin: 0; max-width: 280px; width: 100%; justify-self: center; }
+.phone img { width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+/* "Good to know" list on app pages */
+.notes { max-width: var(--prose); margin: 0; padding-left: 20px; }
+.notes li { color: var(--muted); margin-bottom: 10px; }
+.notes li::marker { color: var(--accent); }
 
 /* ---------- Prose (privacy policy) ---------- */
 
